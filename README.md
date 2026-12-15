@@ -12,7 +12,7 @@ npm run build    # genera dist/, listo para subir a cualquier hosting estático
 
 | Qué | Archivo |
 | --- | --- |
-| Textos, WhatsApp, Instagram, filtros, mensajes | `src/data/sitio.ts` |
+| Textos, WhatsApp, Instagram, filtros, mensajes, rasgos y "Ahora estoy aprendiendo" (Cuaderno) | `src/data/sitio.ts` |
 | Fotos, videos y notas (y su orden) | `src/data/trabajos.ts` |
 | Los 4 proyectos destacados | `src/data/proyectos.ts` |
 | Detalle y cifras de los casos de redes | `src/data/casos.ts` |
@@ -22,8 +22,8 @@ npm run build    # genera dist/, listo para subir a cualquier hosting estático
 
 ## Diseños
 
-Hay tres: Diario, Jardín y Visor. Se eligen con la barra de abajo o con `?diseno=jardin` en la dirección.
-Cuando esté elegido uno, en `src/data/sitio.ts` poner `mostrarSelector: false` y `disenoInicial` con ese nombre.
+Hay cuatro: Diario, Jardín, Visor y Cuaderno (el hero del Visor sobre el papel del Diario, con muestras de color, "Encuadrar" y "De cerca y desde arriba"). Se eligen con la barra de abajo o con `?diseno=jardin` en la dirección.
+Ya está elegido Cuaderno: en `src/data/sitio.ts` `mostrarSelector` está en `false` y `disenoInicial` en `'cuaderno'`. Para volver a comparar diseños, poner `mostrarSelector: true`.
 
 ## Drive
 

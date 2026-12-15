@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { filtros } from '../data/sitio'
 import { trabajos } from '../data/trabajos'
 import type { Abrible, Categoria } from '../data/tipos'
@@ -17,8 +17,8 @@ export function Archivo({ onAbrir }: { onAbrir: (lista: Abrible[], indice: numbe
       <h2>Archivo</h2>
       <nav className="chips" aria-label="Filtrar archivo">
         {filtros.map((f) => (
-          <button key={f.id} type="button" aria-pressed={f.id === filtro} onClick={() => { setFiltro(f.id); setCuantos(DE_A) }}>
-            {f.texto}
+          <button key={f.id} type="button" aria-pressed={f.id === filtro} style={{ '--muestra': f.color } as CSSProperties} onClick={() => { setFiltro(f.id); setCuantos(DE_A) }}>
+            <i />{f.texto}
           </button>
         ))}
       </nav>

@@ -82,8 +82,8 @@ html.lbo .selector{display:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 
 /* ================= 1. DIARIO: cuaderno, polaroids, letra a mano ================= */
-:root,[data-d="diario"]{--bg:#F4EEE4;--ink:#2F2A27;--mute:#6B615A;--card:#FFFDF8;--line:#CFC2B1;--acc:#7A1F33;--on:#FFF8F2;--sun:#7A1F33;--d:'Fraunces',Georgia,serif;--b:'Figtree',system-ui,sans-serif;--r:4px;--rb:6px}
-[data-d="diario"] body{background-image:repeating-linear-gradient(transparent 0 31px,rgba(122,31,51,.07) 31px 32px)}
+:root,[data-d="diario"],[data-d="cuaderno"]{--bg:#F4EEE4;--ink:#2F2A27;--mute:#6B615A;--card:#FFFDF8;--line:#CFC2B1;--acc:#7A1F33;--on:#FFF8F2;--sun:#7A1F33;--d:'Fraunces',Georgia,serif;--b:'Figtree',system-ui,sans-serif;--r:4px;--rb:6px}
+:is([data-d="diario"],[data-d="cuaderno"]) body{background-image:repeating-linear-gradient(transparent 0 31px,rgba(122,31,51,.07) 31px 32px)}
 [data-d="diario"] .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
 [data-d="diario"] .hero-txt{order:-1}
 [data-d="diario"] .hero-media{height:520px}
@@ -91,26 +91,27 @@ html.lbo .selector{display:none}
 [data-d="diario"] .hero-media img:nth-child(1){left:18%;top:8%;z-index:2;transform:rotate(-3deg)}
 [data-d="diario"] .hero-media img:nth-child(2){left:0;bottom:0;width:52%;height:46%;transform:rotate(-9deg)}
 [data-d="diario"] .hero-media img:nth-child(3){right:0;top:0;width:48%;height:44%;transform:rotate(8deg)}
-[data-d="diario"] .pro{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-[data-d="diario"] .pro:nth-child(even) .pro-fotos{order:2}
-[data-d="diario"] .pro-fotos{height:420px}
-[data-d="diario"] .pro-fotos img{position:absolute;top:8%;left:20%;width:60%;height:82%;padding:10px 10px 38px;background:#fff;box-shadow:0 8px 24px rgba(60,40,30,.2);transition:transform .3s}
-[data-d="diario"] .pro-fotos img:nth-child(1){z-index:2;transform:rotate(-2deg)}
-[data-d="diario"] .pro-fotos img:nth-child(2){transform:translateX(-26%) rotate(-8deg)}
-[data-d="diario"] .pro-fotos img:nth-child(3){transform:translateX(26%) rotate(7deg)}
-[data-d="diario"] .pro-fotos:hover img:nth-child(2){transform:translateX(-34%) rotate(-11deg)}
-[data-d="diario"] .pro-fotos:hover img:nth-child(3){transform:translateX(34%) rotate(10deg)}
-[data-d="diario"] .pro-txt small{font:600 1.45rem 'Caveat',cursive;letter-spacing:0;text-transform:none}
-[data-d="diario"] .retrato{background:#fff;padding:12px 12px 48px;box-shadow:0 10px 30px rgba(60,40,30,.2);transform:rotate(-2deg)}
-[data-d="diario"] .sobre li{background:var(--card)}
-[data-d="diario"] .t{background:#fff;padding:7px;box-shadow:0 3px 12px rgba(60,40,30,.14)}
-[data-d="diario"] .t b{left:7px;right:7px;bottom:7px}
+:is([data-d="diario"],[data-d="cuaderno"]) .pro{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+:is([data-d="diario"],[data-d="cuaderno"]) .pro:nth-child(even) .pro-fotos{order:2}
+:is([data-d="diario"],[data-d="cuaderno"]) .pro-fotos{height:420px}
+:is([data-d="diario"],[data-d="cuaderno"]) .pro-fotos img{position:absolute;top:8%;left:20%;width:60%;height:82%;padding:10px 10px 38px;background:#fff;box-shadow:0 8px 24px rgba(60,40,30,.2);transition:transform .3s}
+:is([data-d="diario"],[data-d="cuaderno"]) .pro-fotos img:nth-child(1){z-index:2;transform:rotate(-2deg)}
+:is([data-d="diario"],[data-d="cuaderno"]) .pro-fotos img:nth-child(2){transform:translateX(-26%) rotate(-8deg)}
+:is([data-d="diario"],[data-d="cuaderno"]) .pro-fotos img:nth-child(3){transform:translateX(26%) rotate(7deg)}
+:is([data-d="diario"],[data-d="cuaderno"]) .pro-fotos:hover img:nth-child(2){transform:translateX(-34%) rotate(-11deg)}
+:is([data-d="diario"],[data-d="cuaderno"]) .pro-fotos:hover img:nth-child(3){transform:translateX(34%) rotate(10deg)}
+:is([data-d="diario"],[data-d="cuaderno"]) .pro-txt small{font:600 1.45rem 'Caveat',cursive;letter-spacing:0;text-transform:none}
+:is([data-d="diario"],[data-d="cuaderno"]) .retrato{background:#fff;padding:12px 12px 48px;box-shadow:0 10px 30px rgba(60,40,30,.2);transform:rotate(-2deg)}
+:is([data-d="diario"],[data-d="cuaderno"]) .sobre li{background:var(--card)}
+:is([data-d="diario"],[data-d="cuaderno"]) .t{background:#fff;padding:7px;box-shadow:0 3px 12px rgba(60,40,30,.14)}
+:is([data-d="diario"],[data-d="cuaderno"]) .t b{left:7px;right:7px;bottom:7px}
 @media(max-width:860px){
 [data-d="diario"] .hero,[data-d="diario"] .pro{grid-template-columns:1fr;gap:28px}
+[data-d="cuaderno"] .pro{grid-template-columns:1fr;gap:28px}
 [data-d="diario"] .hero-txt{order:0}
 [data-d="diario"] .hero-media{height:380px;order:2}
-[data-d="diario"] .pro:nth-child(even) .pro-fotos{order:0}
-[data-d="diario"] .pro-fotos{height:330px}
+:is([data-d="diario"],[data-d="cuaderno"]) .pro:nth-child(even) .pro-fotos{order:0}
+:is([data-d="diario"],[data-d="cuaderno"]) .pro-fotos{height:330px}
 }
 
 /* ================= 2. JARDÍN: bordó, flores blancas y oro ================= */
@@ -172,6 +173,66 @@ html.lbo .selector{display:none}
 [data-d="visor"] .pro-txt{padding:22px 18px}
 }
 @media(max-width:520px){[data-d="visor"] .gal{grid-template-columns:1fr 1fr}}
+
+/* ================= 4. CUADERNO: el hero del Visor sobre el papel del Diario ================= */
+/* Lo que solo existe en este diseño, oculto en los demás */
+.muestra,.aprendiendo,.hero-ctl,.tercios,.hero-pola,.sensible,.chips i{display:none}
+[data-d="cuaderno"] .hero{max-width:none;position:relative;min-height:calc(100svh - 60px);display:flex;align-items:flex-start;padding-top:100px;padding-bottom:90px;isolation:isolate}
+[data-d="cuaderno"] .hero-media{position:absolute;inset:0;z-index:-1;background:#2b1d19}
+[data-d="cuaderno"] .hero-media::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 55%,rgba(30,12,10,.4))}
+[data-d="cuaderno"] .hero::after{content:"";position:absolute;inset:20px;pointer-events:none;--c:linear-gradient(#FFF8F2,#FFF8F2);background:var(--c) 0 0/40px 2px,var(--c) 0 0/2px 40px,var(--c) 100% 0/40px 2px,var(--c) 100% 0/2px 40px,var(--c) 0 100%/40px 2px,var(--c) 0 100%/2px 40px,var(--c) 100% 100%/40px 2px,var(--c) 100% 100%/2px 40px;background-repeat:no-repeat}
+/* La nota de papel pegada sobre el video */
+[data-d="cuaderno"] .hero-txt{position:relative;max-width:600px;padding:34px 34px 30px;background:var(--card) repeating-linear-gradient(transparent 0 31px,rgba(122,31,51,.09) 31px 32px);box-shadow:0 14px 40px rgba(30,12,10,.4);transform:rotate(-1.2deg);margin-left:-12px}
+[data-d="cuaderno"] .hero-txt::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:30px;margin-left:-55px;background:rgba(228,205,150,.78);transform:rotate(2deg);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+[data-d="cuaderno"] .hero h1{font-size:clamp(2rem,4.2vw,3.3rem)}
+[data-d="cuaderno"] .hero .cta{margin-top:20px}
+[data-d="cuaderno"] .aprendiendo{display:block;position:absolute;right:-40px;bottom:-40px;max-width:230px;margin:0;padding:10px 14px;background:#F4D77A;color:#2F2A27;font:600 1.25rem/1.1 'Caveat',cursive;box-shadow:0 6px 16px rgba(30,12,10,.3);transform:rotate(3deg)}
+[data-d="cuaderno"] .aprendiendo small{display:block;font:700 .66rem var(--b);letter-spacing:.1em;text-transform:uppercase;opacity:.7;margin-bottom:2px}
+[data-d="cuaderno"] .hero-pola{display:block;position:absolute;z-index:1;right:clamp(16px,6vw,90px);bottom:130px;width:clamp(120px,15vw,200px);aspect-ratio:4/5;object-fit:cover;background:#fff;padding:8px 8px 32px;box-shadow:0 10px 30px rgba(30,12,10,.4);transform:rotate(5deg)}
+/* Encuadrar: regla de tercios sobre el video */
+[data-d="cuaderno"] .tercios{display:block;position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;--l:linear-gradient(rgba(255,248,242,.7),rgba(255,248,242,.7));background:var(--l) 33.333% 0/1px 100%,var(--l) 66.666% 0/1px 100%,var(--l) 0 33.333%/100% 1px,var(--l) 0 66.666%/100% 1px;background-repeat:no-repeat}
+[data-d="cuaderno"] .tercios.on{opacity:1}
+[data-d="cuaderno"] .hero-ctl{display:flex;flex-wrap:wrap;gap:8px;position:absolute;z-index:2;top:36px;left:36px}
+[data-d="cuaderno"] .encuadrar{display:inline-flex;align-items:center;gap:8px;background:rgba(255,248,242,.92);color:#2F2A27;border:0;border-radius:var(--rb);padding:8px 14px;font:600 .88rem var(--b);box-shadow:0 4px 14px rgba(30,12,10,.3)}
+[data-d="cuaderno"] .encuadrar[aria-pressed="true"]{background:var(--acc);color:var(--on)}
+/* Muestras de color: cada proyecto y cada filtro tiene el suyo */
+[data-d="cuaderno"] .pro{--acc:var(--muestra)}
+[data-d="cuaderno"] .muestra{display:inline-flex;align-items:center;gap:10px;margin:0 0 10px;font:600 .78rem var(--b);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+[data-d="cuaderno"] .muestra i{display:block;width:40px;height:24px;background:var(--muestra);box-shadow:0 0 0 3px #fff,0 2px 8px rgba(60,40,30,.3)}
+[data-d="cuaderno"] .chips button{--acc:var(--muestra);display:inline-flex;align-items:center;gap:8px}
+[data-d="cuaderno"] .chips i{display:block;width:10px;height:10px;border-radius:50%;background:var(--muestra)}
+[data-d="cuaderno"] .chips button[aria-pressed="true"] i{background:var(--on)}
+/* Visor en cada foto del archivo */
+[data-d="cuaderno"] .t::after{content:"";position:absolute;inset:16px;pointer-events:none;opacity:0;transition:opacity .2s;--c:linear-gradient(#fff,#fff);background:var(--c) 0 0/18px 2px,var(--c) 0 0/2px 18px,var(--c) 100% 0/18px 2px,var(--c) 100% 0/2px 18px,var(--c) 0 100%/18px 2px,var(--c) 0 100%/2px 18px,var(--c) 100% 100%/18px 2px,var(--c) 100% 100%/2px 18px;background-repeat:no-repeat;filter:drop-shadow(0 0 2px rgba(0,0,0,.6))}
+[data-d="cuaderno"] .t:hover::after,[data-d="cuaderno"] .t:focus-visible::after{opacity:1}
+[data-d="cuaderno"] .t.nota::after{display:none}
+/* Sobre mí, más corto: los proyectos pesan más */
+[data-d="cuaderno"] .sobre{grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:36px;padding-top:24px;padding-bottom:24px}
+[data-d="cuaderno"] .sobre h2{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:10px}
+[data-d="cuaderno"] .sobre ul{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+[data-d="cuaderno"] .sensible{display:block;margin:0 0 6px;font-size:1.1rem;max-width:56ch}
+/* De cerca y desde arriba */
+.cerca{max-width:1240px}
+.cerca .mano{margin:-14px 0 18px}
+.cerca-v{position:relative;aspect-ratio:16/9;max-height:78svh;margin:0 auto;overflow:hidden;background:#fff;padding:10px;box-shadow:0 10px 30px rgba(60,40,30,.22);--v:50%}
+.cerca-v>div{position:relative;width:100%;height:100%;overflow:hidden}
+.cerca-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cerca-v .cerca-c{clip-path:inset(0 calc(100% - var(--v)) 0 0)}
+.cerca-v .asa{position:absolute;top:0;bottom:0;left:var(--v);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.4);pointer-events:none}
+.cerca-v .asa::after{content:"↔";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#fff;color:var(--acc);display:grid;place-items:center;font-size:1.3rem;box-shadow:0 3px 12px rgba(0,0,0,.35)}
+.cerca-v:focus-within .asa::after{outline:3px solid var(--acc);outline-offset:3px}
+.cerca-v .etq{position:absolute;bottom:14px;padding:5px 12px;background:rgba(255,248,242,.92);color:#2F2A27;font:600 .8rem var(--b);letter-spacing:.06em;text-transform:uppercase;pointer-events:none}
+.cerca-v .izq{left:14px}
+.cerca-v .der{right:14px}
+.cerca-v input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+@media(max-width:860px){
+[data-d="cuaderno"] .hero{min-height:0;padding-top:58vw;padding-bottom:44px}
+[data-d="cuaderno"] .hero-txt{padding:26px 20px 24px;margin-left:0;max-width:none}
+[data-d="cuaderno"] .hero-pola{bottom:auto;top:calc(58vw - 110px);width:96px;padding:5px 5px 20px}
+[data-d="cuaderno"] .hero-ctl{top:28px;left:28px}
+[data-d="cuaderno"] .aprendiendo{position:static;display:inline-block;margin-top:20px;max-width:none}
+}
+@media(prefers-reduced-motion:reduce){[data-d="cuaderno"] .tercios,[data-d="cuaderno"] .t::after{transition:none}}
 
 /* ---- Ver en grande (igual en los tres diseños) ---- */
 .lb{--ink:#F7EEEA;--mute:#DDBFBF;--card:#2a1a1e;--line:#6a4650;--sun:#F2B33D;--acc:#F2B33D;--on:#1b1500;color:var(--ink)}

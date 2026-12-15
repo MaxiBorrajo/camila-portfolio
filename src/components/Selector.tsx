@@ -4,6 +4,7 @@ const opciones = [
   { id: 'diario', texto: 'Diario' },
   { id: 'jardin', texto: 'Jardín' },
   { id: 'visor', texto: 'Visor' },
+  { id: 'cuaderno', texto: 'Cuaderno' },
 ] as const
 
 export type Diseno = (typeof opciones)[number]['id']

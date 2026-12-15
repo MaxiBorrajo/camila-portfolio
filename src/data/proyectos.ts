@@ -7,6 +7,8 @@ export interface Proyecto {
   etiqueta: string
   titulo: string
   cifra?: { valor: string; texto: string }
+  /** Muestra de color del proyecto (diseño Cuaderno) */
+  color: { hex: string; nombre: string }
   puntos: { nombre: string; texto: string }[]
   fotos: string[]
   boton: string
@@ -20,6 +22,7 @@ const porTitulo = (...titulos: string[]) => titulos.map((t) => trabajos.find((x)
 export const proyectos: Proyecto[] = [
   {
     id: 'lader',
+    color: { hex: '#7A1F33', nombre: 'Bordó' },
     etiqueta: 'Pasantía en Lader · Redes',
     titulo: 'Lader Care, una cuenta desde cero',
     cifra: { valor: '0 → 2.817', texto: 'seguidores en tres meses' },
@@ -34,6 +37,7 @@ export const proyectos: Proyecto[] = [
   },
   {
     id: 'naomi',
+    color: { hex: '#A04560', nombre: 'Rosa' },
     etiqueta: 'Cosmetóloga · Redes',
     titulo: 'Naomi se anima a la cámara',
     cifra: { valor: '+174%', texto: 'de alcance en no seguidores' },
@@ -48,6 +52,7 @@ export const proyectos: Proyecto[] = [
   },
   {
     id: 'pehuen',
+    color: { hex: '#1F6B55', nombre: 'Verde techo' },
     etiqueta: 'Pehuen-Có · Drone',
     titulo: 'Cabañas contra el viento',
     puntos: [
@@ -61,6 +66,7 @@ export const proyectos: Proyecto[] = [
   },
   {
     id: 'eventos',
+    color: { hex: '#2F5F8A', nombre: 'Azul cielo' },
     etiqueta: 'Catonas y Villa Elisa · Drone',
     titulo: 'Dos lugares, dos miradas',
     puntos: [

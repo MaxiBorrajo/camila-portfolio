@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { proyectos } from '../data/proyectos'
 import type { Abrible } from '../data/tipos'
 import { Img } from './Img'
@@ -8,11 +9,12 @@ export function Proyectos({ onAbrir }: { onAbrir: (lista: Abrible[]) => void }) 
       <h2>Proyectos</h2>
       <div className="pros">
         {proyectos.map((p, n) => (
-          <article key={p.id} className="pro">
+          <article key={p.id} className="pro" style={{ '--muestra': p.color.hex } as CSSProperties}>
             <button type="button" className="pro-fotos" aria-label={`${p.boton}: ${p.titulo}`} onClick={() => onAbrir(p.abre)}>
               {p.fotos.map((f) => <Img key={f} src={f} alt="" />)}
             </button>
             <div className="pro-txt">
+              <span className="muestra"><i />{p.color.nombre}</span>
               <small>{String(n + 1).padStart(2, '0')} · {p.etiqueta}</small>
               <h3>{p.titulo}</h3>
               {p.cifra && (

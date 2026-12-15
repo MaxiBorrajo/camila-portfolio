@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Archivo } from './components/Archivo'
 import { Cierre } from './components/Cierre'
+import { DeCercaYArriba } from './components/DeCercaYArriba'
 import { Hero } from './components/Hero'
 import { Lightbox } from './components/Lightbox'
 import { Proyectos } from './components/Proyectos'
@@ -31,7 +32,8 @@ export default function App() {
       <main>
         <Hero diseno={diseno} />
         <Proyectos onAbrir={abrir} />
-        <Sobre />
+        {diseno === 'cuaderno' && <DeCercaYArriba />}
+        <Sobre diseno={diseno} />
         <Archivo onAbrir={abrir} />
       </main>
       <Cierre />
