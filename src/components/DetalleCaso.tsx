@@ -23,8 +23,8 @@ export function DetalleCaso({ detalle: d }: Caso) {
       </div>
       {d.metricas && (
         <div className="kp">
-          {d.metricas.map((m) => (
-            <div key={m.texto}>
+          {d.metricas.map((m, i) => (
+            <div key={i}>
               <b>{m.valor}</b>
               <em>{m.variacion}</em>
               <span>{m.texto}</span>

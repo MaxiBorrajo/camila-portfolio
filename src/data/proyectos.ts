@@ -1,28 +1,14 @@
+import { aId } from '../lib/enlaces'
 import { casos } from './casos'
-import { trabajos, videosDrive } from './trabajos'
-import type { Abrible, Trabajo } from './tipos'
+import type { Proyecto } from './tipos'
 
-export interface Proyecto {
-  id: string
-  etiqueta: string
-  titulo: string
-  cifra?: { valor: string; texto: string }
-  /** Muestra de color del proyecto (diseño Cuaderno) */
-  color: { hex: string; nombre: string }
-  puntos: { nombre: string; texto: string }[]
-  fotos: string[]
-  boton: string
-  abre: Abrible[]
-}
+const piezas = (...titulos: string[]): Proyecto['abre'] => ({ tipo: 'piezas', ids: titulos.map(aId) })
 
-const caso = (id: string): Abrible[] => [{ tipo: 'caso', caso: casos.find((c) => c.id === id)! }]
-const lista = (items: Trabajo[]): Abrible[] => items.map((trabajo) => ({ tipo: 'trabajo', trabajo }))
-const porTitulo = (...titulos: string[]) => titulos.map((t) => trabajos.find((x) => x.titulo === t)!)
-
+// Contenido inicial: una vez guardado desde el admin, el sitio usa lo de Firebase.
 export const proyectos: Proyecto[] = [
   {
     id: 'lader',
-    color: { hex: '#7A1F33', nombre: 'Bordó' },
+    color: { hex: '#7A1F33' },
     etiqueta: 'Pasantía en Lader · Redes',
     titulo: 'Lader Care, una cuenta desde cero',
     cifra: { valor: '0 → 2.817', texto: 'seguidores en tres meses' },
@@ -33,11 +19,11 @@ export const proyectos: Proyecto[] = [
     ],
     fotos: ['media/redes-25-posts-para-lader-care.jpg', 'media/redes-26-posts-para-lader-care.jpg', 'media/redes-27-posts-para-lader-care.jpg'],
     boton: 'Ver el caso',
-    abre: caso('lader'),
+    abre: { tipo: 'caso', caso: casos.lader },
   },
   {
     id: 'naomi',
-    color: { hex: '#A04560', nombre: 'Rosa' },
+    color: { hex: '#A04560' },
     etiqueta: 'Cosmetóloga · Redes',
     titulo: 'Naomi se anima a la cámara',
     cifra: { valor: '+174%', texto: 'de alcance en no seguidores' },
@@ -48,11 +34,11 @@ export const proyectos: Proyecto[] = [
     ],
     fotos: ['media/redes-21-carrusel-de-instagram.jpg', 'media/redes-22-carrusel-de-instagram.jpg', 'media/redes-23-carrusel-de-instagram.jpg'],
     boton: 'Ver el caso',
-    abre: caso('naomi'),
+    abre: { tipo: 'caso', caso: casos.naomi },
   },
   {
     id: 'pehuen',
-    color: { hex: '#1F6B55', nombre: 'Verde techo' },
+    color: { hex: '#1F6B55' },
     etiqueta: 'Pehuen-Có · Drone',
     titulo: 'Cabañas contra el viento',
     puntos: [
@@ -62,11 +48,11 @@ export const proyectos: Proyecto[] = [
     ],
     fotos: ['media/drone-02-cabanas-vistas-desde-el-aire.jpg', 'media/drone-v03-cabana-con-atardecer.jpg', 'media/drone-v33-cabanas-recorrido.jpg'],
     boton: 'Ver las tomas',
-    abre: lista(porTitulo('Cabañas · recorrido', 'Cabaña con atardecer', 'Cabañas vistas desde el aire')),
+    abre: piezas('Cabañas · recorrido', 'Cabaña con atardecer', 'Cabañas vistas desde el aire'),
   },
   {
     id: 'eventos',
-    color: { hex: '#2F5F8A', nombre: 'Azul cielo' },
+    color: { hex: '#2F5F8A' },
     etiqueta: 'Catonas y Villa Elisa · Drone',
     titulo: 'Dos lugares, dos miradas',
     puntos: [
@@ -75,6 +61,6 @@ export const proyectos: Proyecto[] = [
     ],
     fotos: ['media/Copia de ultima act drone.mp4', 'media/la plata 1.MP4', 'media/drone-v32-saludo-desde-el-drone.jpg'],
     boton: 'Ver los videos',
-    abre: lista([...videosDrive.catonas, ...videosDrive.villaElisa]),
+    abre: piezas('Catonas · La actividad', 'Catonas · El saludo', 'Ecoparque Villa Elisa'),
   },
 ]

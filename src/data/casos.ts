@@ -1,14 +1,8 @@
 import type { Caso } from './tipos'
 
-export const casos: Caso[] = [
-  {
-    id: 'lader',
+export const casos: Record<'lader' | 'naomi', Caso> = {
+  lader: {
     titulo: 'Caso Lader Care',
-    cifra: '0 → 2.817',
-    cifraTexto: 'seguidores en tres meses',
-    cuenta: '@ladercare',
-    color: 'sol',
-    categorias: ['redes', 'resultados'],
     piezas: [
       { src: 'media/redes-25-posts-para-lader-care.jpg', alt: 'Más que una agencia, un socio estratégico' },
       { src: 'media/redes-26-posts-para-lader-care.jpg', alt: 'Equipo que trabaja de forma integral' },
@@ -23,14 +17,8 @@ export const casos: Caso[] = [
       fuente: 'Fuente: perfil público de Instagram, 16/11/2026.',
     },
   },
-  {
-    id: 'naomi',
+  naomi: {
     titulo: 'Caso Naomi',
-    cifra: '+174%',
-    cifraTexto: 'alcance en no seguidores',
-    cuenta: '@mkp.naomi',
-    color: 'crema',
-    categorias: ['redes', 'resultados'],
     piezas: [
       { src: 'media/redes-21-carrusel-de-instagram.jpg', alt: 'Cositas que me preguntan después de un facial' },
       { src: 'media/redes-22-carrusel-de-instagram.jpg', alt: '¿Me puedo bañar?' },
@@ -51,4 +39,4 @@ export const casos: Caso[] = [
       fuente: 'Fuente: panel profesional de Instagram. Visualizaciones de los últimos 30 días vs. período anterior.',
     },
   },
-]
+}

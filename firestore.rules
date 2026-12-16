@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Quién puede editar: documentos admins/{uid} creados a mano en la consola
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+    // Contenido del sitio: lo lee cualquiera, lo escribe solo un admin
+    match /contenido/sitio {
+      allow get: if true;
+      allow create, update: if request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && request.resource.data.keys().hasOnly(['version', 'json'])
+        && request.resource.data.version is int
+        && request.resource.data.json is string;
+    }
+  }
+}

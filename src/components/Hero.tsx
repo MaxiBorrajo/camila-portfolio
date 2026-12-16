@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useContenido } from '../data/contenido'
 import { foto } from '../data/drive'
 import { mensajes, servicios, sitio } from '../data/sitio'
 import { sinMovimiento } from '../lib/movimiento'
@@ -6,6 +7,7 @@ import { enlaceWhatsapp, registrarContacto } from '../lib/whatsapp'
 import { Flores } from './Flores'
 import { Img } from './Img'
 import type { Diseno } from './Selector'
+import { VideoFondo } from './VideoFondo'
 
 export function Hero({ diseno }: { diseno: Diseno }) {
   const [tercios, setTercios] = useState(false)
@@ -14,6 +16,7 @@ export function Hero({ diseno }: { diseno: Diseno }) {
   const video = useRef<HTMLVideoElement>(null)
   const cuaderno = diseno === 'cuaderno'
   const conVideo = diseno === 'visor' || cuaderno
+  const { drive } = useContenido().hero
   const archivoVideo = cuaderno ? sitio.heroVideoCuaderno : sitio.heroVideo
   const aprendiendo = sitio.aprendiendo || (import.meta.env.DEV ? '(completar en sitio.ts)' : '')
 
@@ -23,12 +26,14 @@ export function Hero({ diseno }: { diseno: Diseno }) {
     if (!v) return
     v.muted = true
     if (suena) v.play().catch(() => {})
-  }, [suena, conVideo])
+  }, [suena, conVideo, drive])
 
   return (
     <section className="hero">
       <div className="hero-media">
-        {conVideo ? (
+        {conVideo && drive ? (
+          <VideoFondo key={drive} id={drive} suena={suena} />
+        ) : conVideo ? (
           <video ref={video} poster={foto(cuaderno ? sitio.heroPortadaCuaderno : sitio.heroPortada, 1600)} muted loop playsInline>
             {/* Dos formatos: si el navegador no trae H.264 (pasa en algunos Opera/Chromium de Linux), usa WebM */}
             <source src={archivoVideo} type='video/mp4; codecs="avc1.640028"' />

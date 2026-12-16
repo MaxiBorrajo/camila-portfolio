@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { foto } from '../data/drive'
 import { mensajes } from '../data/sitio'
 import type { Abrible, Trabajo } from '../data/tipos'
+import { enlaceDeDrive, videoOriginal } from '../lib/enlaces'
 import { enlaceWhatsapp, registrarContacto } from '../lib/whatsapp'
 import { DetalleCaso } from './DetalleCaso'
 import { IconoChat } from './IconoChat'
@@ -119,13 +120,20 @@ function Vista({ trabajo: t }: { trabajo: Trabajo }) {
         allowFullScreen
       />
     )
-  if (t.tipo === 'drive')
-    return <iframe src={`https://drive.google.com/file/d/${t.drive}/preview`} title={t.titulo} allow="autoplay; fullscreen" allowFullScreen />
-  if (t.tipo === 'video' && t.video) return <Video src={t.video} portada={foto(t.src)} titulo={t.titulo} />
+  if (t.tipo === 'drive') {
+    // Primero el archivo original; si no se puede, la copia del sitio o el reproductor de Drive
+    const portada = foto(enlaceDeDrive(t.drive), 1920)
+    const reproductor = <iframe src={`https://drive.google.com/file/d/${t.drive}/preview`} title={t.titulo} allow="autoplay; fullscreen" allowFullScreen />
+    const alternativa = t.respaldo ? <Video src={t.respaldo} portada={foto(t.src)} titulo={t.titulo} respaldo={reproductor} /> : reproductor
+    const original = videoOriginal(t.drive)
+    if (!original) return alternativa
+    return <Video src={original} portada={portada} titulo={t.titulo} respaldo={alternativa} />
+  }
+  if (t.tipo === 'video' && t.video) return <Video src={t.video} portada={foto(t.src)} titulo={t.titulo} respaldo={<img src={foto(t.src)} alt={t.titulo} />} />
   return <Img src={t.src} alt={t.titulo} ancho={1600} />
 }
 
-function Video({ src, portada, titulo }: { src: string; portada: string; titulo: string }) {
+function Video({ src, portada, titulo, respaldo }: { src: string; portada: string; titulo: string; respaldo: React.ReactNode }) {
   const ref = useRef<HTMLVideoElement>(null)
   const [fallo, setFallo] = useState(false)
 
@@ -138,6 +146,6 @@ function Video({ src, portada, titulo }: { src: string; portada: string; titulo:
     })
   }, [])
 
-  if (fallo) return <img src={portada} alt={titulo} />
-  return <video ref={ref} src={src} poster={portada} controls playsInline loop onError={() => setFallo(true)} />
+  if (fallo) return respaldo
+  return <video ref={ref} src={src} poster={portada} controls playsInline loop aria-label={titulo} onError={() => setFallo(true)} />
 }

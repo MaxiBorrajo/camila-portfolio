@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from 'react'
 import { filtros } from '../data/sitio'
-import { trabajos } from '../data/trabajos'
+import { useContenido } from '../data/contenido'
 import type { Abrible, Categoria } from '../data/tipos'
 import { Img } from './Img'
 
@@ -9,6 +9,7 @@ const DE_A = 12
 export function Archivo({ onAbrir }: { onAbrir: (lista: Abrible[], indice: number) => void }) {
   const [filtro, setFiltro] = useState<Categoria | 'todo'>('todo')
   const [cuantos, setCuantos] = useState(DE_A)
+  const { trabajos } = useContenido()
   const coinciden = trabajos.filter((t) => filtro === 'todo' || t.categorias.includes(filtro))
   const lista: Abrible[] = coinciden.map((trabajo) => ({ tipo: 'trabajo', trabajo }))
 
@@ -24,7 +25,7 @@ export function Archivo({ onAbrir }: { onAbrir: (lista: Abrible[], indice: numbe
       </nav>
       <div className="gal">
         {coinciden.slice(0, cuantos).map((t, i) => (
-          <button key={t.titulo} type="button" className={`t ${t.tipo}`} onClick={() => onAbrir(lista, i)}>
+          <button key={t.id} type="button" className={`t ${t.tipo}`} onClick={() => onAbrir(lista, i)}>
             {t.tipo === 'nota' ? (
               <span className="nota-in">
                 <small>{t.medio}</small>
