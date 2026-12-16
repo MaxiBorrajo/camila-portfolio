@@ -1,5 +1,14 @@
+import { idDeDrive } from '../lib/enlaces'
+
 // Archivos de la carpeta de Drive (compartidos por enlace): nombre → id
 const ids: Record<string, string> = {
+  "saludo drone.mp4": "14MDoVf3O9UJ5d3iKeC9Qk-trQmRDXx9T",
+  "ultima act drone.mp4": "1Ew4Vai7AApxOLKxHrxxzn3tV7o1Flbqy",
+  "lv_0_20261110155349.mp4": "1e7uKrYJMv5RR1F2sDYikHyC4FoxNau_y",
+  "VID-20260902-WA0001.mp4": "13I6wea7GZNZlXPfJxLR-7soLmMfShZ9m",
+  "YTSave Reel sinmiraraloscostados.mp4": "1OafCl-HTAmmN878xJHV0CXtmiwAmlJ-N",
+  "lv_0_20260918192359.mp4": "16xkt8VuwQl3ExmFveGKsnkAKfzJ83U5D",
+  "2026-10-03-143433598.mp4": "1rA6HwH5Dsl8XXFLYdXxN0ljY1Hgy2RX2",
   "camila.jpg": "1BIHZg-fBB5fEROZLisqJHP3rHUowPdc4",
   "Copia de foto grupal 2.JPG": "1GANw9xq0WpLHFPqx6u8Q80XeenjT98PJ",
   "Copia de foto.JPG": "1ZlszPFkOx5-AUo6Y4LU7DRcA2uyz3fYf",
@@ -74,8 +83,8 @@ const ids: Record<string, string> = {
 
 export const idDrive = (nombre: string) => ids[nombre] ?? ''
 
-/** Enlace de Drive para una imagen; si no está en Drive, queda la ruta original */
+/** Enlace de Drive para una imagen (por nombre o por enlace de compartir); si no es de Drive, queda igual */
 export function foto(src: string, ancho = 1200) {
-  const id = ids[src.replace('media/', '')]
+  const id = ids[src.replace('media/', '')] ?? idDeDrive(src)
   return id ? `https://lh3.googleusercontent.com/d/${id}=w${ancho}` : src
 }

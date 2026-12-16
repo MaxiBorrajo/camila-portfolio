@@ -1,23 +1,16 @@
 import { idDrive } from './drive'
+import { aId, enlaceDeDrive } from '../lib/enlaces'
 import type { Trabajo } from './tipos'
 
-// El orden de estas listas es el orden en que se ven en la página.
+// Contenido inicial: una vez guardado desde el admin, el sitio usa lo de Firebase.
+// El orden de la lista es el orden en que se ven en la página.
 
-/** Videos que se reproducen desde Drive */
-export const videosDrive = {
-  catonas: [
-  { tipo: 'drive', titulo: 'Catonas · La actividad', src: 'media/Copia de ultima act drone.mp4', ancho: 640, alto: 360, drive: idDrive('Copia de ultima act drone.mp4'), categorias: ['drone', 'video'] },
-  { tipo: 'drive', titulo: 'Catonas · El saludo', src: 'media/Copia de saludos la plata drone.mp4', ancho: 640, alto: 360, drive: idDrive('Copia de saludos la plata drone.mp4'), categorias: ['drone', 'video'] },
-  ] as Trabajo[],
-  villaElisa: [
-  { tipo: 'drive', titulo: 'Ecoparque Villa Elisa', src: 'media/la plata 1.MP4', ancho: 640, alto: 360, drive: idDrive('la plata 1.MP4'), categorias: ['drone', 'video'] },
-  ] as Trabajo[],
-}
+type SinId<T> = T extends unknown ? Omit<T, 'id'> : never
 
-export const trabajos: Trabajo[] = [
+const lista: SinId<Trabajo>[] = [
   { tipo: 'imagen', titulo: 'Cabañas vistas desde el aire', src: 'media/drone-02-cabanas-vistas-desde-el-aire.jpg', ancho: 1300, alto: 733, categorias: ['drone'] },
   { tipo: 'imagen', titulo: 'Glaciar', src: 'media/foto-01-glaciar.jpg', ancho: 608, alto: 1000, categorias: ['foto'] },
-  { tipo: 'video', titulo: 'Tratamiento facial (reel)', src: 'media/video-v31-tratamiento-facial.jpg', ancho: 360, alto: 640, video: 'media/video-v31-tratamiento-facial.mp4', categorias: ['video'] },
+  { tipo: 'drive', titulo: 'Tratamiento facial (reel)', src: 'media/video-v31-tratamiento-facial.jpg', ancho: 360, alto: 640, drive: idDrive('lv_0_20261110155349.mp4'), respaldo: 'media/video-v31-tratamiento-facial.mp4', categorias: ['video'] },
   { tipo: 'nota', titulo: 'Cuidemos la fe', medio: 'Revista Comunidad Regional · jun 2025', resumen: 'Nota sobre el 75° aniversario de la iglesia de Dock Sud.', url: 'https://www.inasud.org/miweb/descargas/202506201508_20-06-2025.pdf#page=21', boton: 'Leer la nota', categorias: ['notas'] },
   { tipo: 'video', titulo: 'Los Abuelos Parrilla', src: 'media/video-v23-los-abuelos-parrilla.jpg', ancho: 360, alto: 640, video: 'media/video-v23-los-abuelos-parrilla.mp4', categorias: ['video'] },
   { tipo: 'imagen', titulo: 'Egreso · Retrato', src: 'media/foto-31-egreso-retrato.jpg', ancho: 1500, alto: 1007, categorias: ['foto'] },
@@ -28,7 +21,7 @@ export const trabajos: Trabajo[] = [
   { tipo: 'video', titulo: 'Picnic desde el aire', src: 'media/drone-v34-picnic-desde-el-aire.jpg', ancho: 848, alto: 478, video: 'media/drone-v34-picnic-desde-el-aire.mp4', categorias: ['drone'] },
   { tipo: 'imagen', titulo: 'Grupal desde el aire', src: 'media/drone-31-grupal-desde-el-aire.jpg', ancho: 1600, alto: 902, categorias: ['drone'] },
   { tipo: 'imagen', titulo: 'Tu verano comienza acá', src: 'media/redes-01-tu-verano-comienza-aca.jpg', ancho: 540, alto: 960, categorias: ['redes'] },
-  { tipo: 'video', titulo: 'Vlog · Servicio Divino', src: 'media/video-v32-vlog-servicio-divino.jpg', ancho: 406, alto: 722, video: 'media/video-v32-vlog-servicio-divino.mp4', categorias: ['video'] },
+  { tipo: 'drive', titulo: 'Vlog · Servicio Divino', src: 'media/video-v32-vlog-servicio-divino.jpg', ancho: 406, alto: 722, drive: idDrive('VID-20260902-WA0001.mp4'), respaldo: 'media/video-v32-vlog-servicio-divino.mp4', categorias: ['video'] },
   { tipo: 'nota', titulo: 'El cannabis medicinal podría ser un complemento en el tratamiento de la diabetes', medio: 'Tiempo Argentino · 6 ago 2024', resumen: 'Nota publicada desde la Agencia de Noticias UNQ.', url: 'https://www.tiempoar.com.ar/ta_article/el-cannabis-medicinal-podria-ser-un-complemento-en-el-tratamiento-de-la-diabetes/', boton: 'Leer la nota', categorias: ['notas'] },
   { tipo: 'imagen', titulo: 'Lago de aguas cristalinas', src: 'media/foto-18-lago-de-aguas-cristalinas.jpg', ancho: 1400, alto: 788, categorias: ['foto'] },
   { tipo: 'imagen', titulo: 'Egreso · Humo rosa', src: 'media/foto-32-egreso-humo-rosa.jpg', ancho: 1500, alto: 1007, categorias: ['foto'] },
@@ -42,11 +35,11 @@ export const trabajos: Trabajo[] = [
   { tipo: 'imagen', titulo: 'Budín artesanal', src: 'media/foto-06-budin-artesanal.jpg', ancho: 563, alto: 1000, categorias: ['foto'] },
   { tipo: 'imagen', titulo: 'La Violeta · la parrilla no descansa', src: 'media/redes-33-la-violeta-parrilla.jpg', ancho: 720, alto: 1280, categorias: ['redes'] },
   { tipo: 'youtube', titulo: 'CAMINOS · Videoclip', src: 'https://i.ytimg.com/vi/1xBlCBli0u4/hqdefault.jpg', ancho: 480, alto: 270, youtube: '1xBlCBli0u4', categorias: ['video'] },
-  { tipo: 'video', titulo: 'Actividad desde el aire', src: 'media/drone-v31-actividad-desde-el-aire.jpg', ancho: 720, alto: 406, video: 'media/drone-v31-actividad-desde-el-aire.mp4', categorias: ['drone'] },
+  { tipo: 'drive', titulo: 'Actividad desde el aire', src: 'media/drone-v31-actividad-desde-el-aire.jpg', ancho: 720, alto: 406, drive: idDrive('ultima act drone.mp4'), respaldo: 'media/drone-v31-actividad-desde-el-aire.mp4', categorias: ['drone'] },
   { tipo: 'imagen', titulo: 'Reflejo en la montaña', src: 'media/foto-19-reflejo-en-la-montana.jpg', ancho: 1400, alto: 788, categorias: ['foto'] },
   { tipo: 'imagen', titulo: 'Arrancó el verano · New Day', src: 'media/redes-34-arranco-el-verano-new-day.jpg', ancho: 720, alto: 1280, categorias: ['redes'] },
   { tipo: 'imagen', titulo: 'Más de 120 puntos de venta', src: 'media/redes-02-mas-de-120-puntos-de-venta.jpg', ancho: 540, alto: 960, categorias: ['redes'] },
-  { tipo: 'video', titulo: 'Saludo desde el drone', src: 'media/drone-v32-saludo-desde-el-drone.jpg', ancho: 720, alto: 406, video: 'media/drone-v32-saludo-desde-el-drone.mp4', categorias: ['drone'] },
+  { tipo: 'drive', titulo: 'Saludo desde el drone', src: 'media/drone-v32-saludo-desde-el-drone.jpg', ancho: 720, alto: 406, drive: idDrive('saludo drone.mp4'), respaldo: 'media/drone-v32-saludo-desde-el-drone.mp4', categorias: ['drone'] },
   { tipo: 'imagen', titulo: 'Cabaña Los Olivillos', src: 'media/foto-03-cabana-los-olivillos.jpg', ancho: 1000, alto: 564, categorias: ['foto'] },
   { tipo: 'imagen', titulo: 'Felices fiestas · New Day', src: 'media/redes-35-felices-fiestas-new-day.jpg', ancho: 720, alto: 1280, categorias: ['redes'] },
   { tipo: 'video', titulo: 'Reel motivacional', src: 'media/video-v22-reel-motivacional.jpg', ancho: 360, alto: 640, video: 'media/video-v22-reel-motivacional.mp4', categorias: ['video'] },
@@ -69,13 +62,19 @@ export const trabajos: Trabajo[] = [
   { tipo: 'imagen', titulo: 'Arrancó diciembre', src: 'media/redes-04-arranco-diciembre.jpg', ancho: 720, alto: 1280, categorias: ['redes'] },
   { tipo: 'imagen', titulo: 'Antes de irte de vacaciones', src: 'media/redes-05-antes-de-irte-de-vacaciones.jpg', ancho: 720, alto: 1280, categorias: ['redes'] },
   { tipo: 'imagen', titulo: 'Diciembre llegó con calor', src: 'media/redes-06-diciembre-llego-con-calor.jpg', ancho: 720, alto: 1280, categorias: ['redes'] },
-  { tipo: 'video', titulo: 'Guía del Espíritu Santo', src: 'media/video-v24-guia-del-espiritu-santo.jpg', ancho: 360, alto: 640, video: 'media/video-v24-guia-del-espiritu-santo.mp4', categorias: ['video'] },
+  { tipo: 'drive', titulo: 'Guía del Espíritu Santo', src: 'media/video-v24-guia-del-espiritu-santo.jpg', ancho: 360, alto: 640, drive: idDrive('YTSave Reel sinmiraraloscostados.mp4'), respaldo: 'media/video-v24-guia-del-espiritu-santo.mp4', categorias: ['video'] },
   { tipo: 'imagen', titulo: 'Sesión de pareja · Flores', src: 'media/DSC_0858.JPG', ancho: 800, alto: 1200, categorias: ['foto'] },
   { tipo: 'imagen', titulo: 'Sesión de pareja · Sendero', src: 'media/DSC_0886.JPG', ancho: 800, alto: 1200, categorias: ['foto'] },
   { tipo: 'imagen', titulo: 'Sesión de pareja · Verde', src: 'media/DSC_0961.JPG', ancho: 800, alto: 1200, categorias: ['foto'] },
   { tipo: 'imagen', titulo: 'Grupo desde el aire', src: 'media/Copia de foto grupal 2.JPG', ancho: 1600, alto: 900, categorias: ['drone'] },
   { tipo: 'imagen', titulo: 'La plaza desde el aire', src: 'media/drone-v01-plaza.jpg', ancho: 640, alto: 360, categorias: ['drone'] },
   { tipo: 'imagen', titulo: 'Costanera desde el aire', src: 'media/drone-v02-costanera.jpg', ancho: 640, alto: 360, categorias: ['drone'] },
-  ...videosDrive.catonas,
-  ...videosDrive.villaElisa,
+  { tipo: 'drive', titulo: 'Catonas · La actividad', src: 'media/Copia de ultima act drone.mp4', ancho: 640, alto: 360, drive: idDrive('Copia de ultima act drone.mp4'), categorias: ['drone', 'video'] },
+  { tipo: 'drive', titulo: 'Catonas · El saludo', src: 'media/Copia de saludos la plata drone.mp4', ancho: 640, alto: 360, drive: idDrive('Copia de saludos la plata drone.mp4'), categorias: ['drone', 'video'] },
+  { tipo: 'drive', titulo: 'Ecoparque Villa Elisa', src: 'media/la plata 1.MP4', ancho: 640, alto: 360, drive: idDrive('la plata 1.MP4'), categorias: ['drone', 'video'] },
+  { tipo: 'imagen', titulo: 'Catonas · Foto grupal', src: 'media/Copia de foto.JPG', ancho: 1600, alto: 900, categorias: ['drone'] },
+  { tipo: 'drive', titulo: 'Desde arriba · La arboleda', src: enlaceDeDrive(idDrive('lv_0_20260918192359.mp4')), ancho: 1080, alto: 1920, drive: idDrive('lv_0_20260918192359.mp4'), categorias: ['drone', 'video'] },
+  { tipo: 'drive', titulo: 'La pasarela', src: enlaceDeDrive(idDrive('2026-10-03-143433598.mp4')), ancho: 720, alto: 1280, drive: idDrive('2026-10-03-143433598.mp4'), categorias: ['video'] },
 ]
+
+export const trabajos: Trabajo[] = lista.map((t) => ({ ...t, id: aId(t.titulo) }))

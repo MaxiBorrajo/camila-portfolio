@@ -1,0 +1,33 @@
+.adm{max-width:760px;margin:0 auto;padding:24px 16px 160px}
+.adm header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}
+.adm h1{font-size:2rem}
+.adm h2{font-size:1.6rem;margin:8px 0 16px}
+.adm h3{font-size:1.15rem;margin:22px 0 10px}
+.adm .btn{padding:8px 18px}
+.adm button:disabled{opacity:.45;cursor:default;transform:none}
+.adm input,.adm textarea,.adm select{font:inherit;color:inherit;background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+.adm input[type=color]{width:70px;height:40px;padding:4px}
+.adm input[type=checkbox]{width:auto}
+.campo{display:block;margin:0 0 12px;flex:1;min-width:0}
+.campo>span,.adm legend{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px}
+.campo small{display:block;color:var(--mute);font-size:.85rem;margin-top:4px}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.campo-img{display:flex;gap:12px;align-items:flex-start}
+.campo-img>img,.campo-img>i,.renglon>img,.renglon>i{width:64px;height:64px;flex:none;object-fit:cover;border-radius:8px;background:var(--line)}
+.campo-img>img,.campo-img>i{margin-top:6px}
+.checks{display:flex;flex-wrap:wrap;gap:8px 18px;border:0;padding:0;margin:0 0 12px}
+.checks label,.check{display:flex;align-items:center;gap:6px}
+.check{margin-bottom:12px}
+.fila{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.item,.ficha{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px;margin:0 0 10px}
+.item summary{cursor:pointer;font-weight:700}
+.grupo{border:0;border-left:3px solid var(--line);padding:0 0 0 14px;margin:0 0 16px}
+.renglon{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.renglon>span{flex:1;min-width:0}
+.renglon small{display:block;color:var(--mute)}
+.quitar{background:none;border:0;padding:4px 6px;text-decoration:underline;font-size:.9rem}
+.peligro{color:#a0182c}
+.previa{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-bottom:14px}
+.error{color:#a0182c}
+.adm footer{position:fixed;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 16px;padding:12px 16px;background:var(--bg);border-top:1px solid var(--line);max-height:45vh;overflow:auto}
+.adm footer ul{width:100%;max-width:760px;margin:0}

@@ -22,6 +22,11 @@ h2{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:28px}
 .bajada{font-size:1.15rem;color:var(--mute);max-width:42ch}
 .hero-media{position:relative}
 .hero-media img,.hero-media video{display:block;width:100%;height:100%;object-fit:cover}
+/* Video de Drive de fondo, sobre su portada */
+.fondo-drive{position:relative;width:100%;height:100%;min-height:300px}
+.fondo-drive img,.fondo-drive video{position:absolute;inset:0}
+.fondo-drive video{opacity:0;transition:opacity .4s}
+.fondo-drive video.on{opacity:1}
 .servicios{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;padding:0;margin:30px 0 0;font-size:.9rem;color:var(--mute)}
 .servicios li::before{content:"✿ ";color:var(--acc)}
 .pros{display:grid;gap:64px}
@@ -46,7 +51,6 @@ h2{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:28px}
 .gal{columns:4 240px;column-gap:14px}
 .t{display:block;width:100%;position:relative;break-inside:avoid;margin:0 0 14px;padding:0;border:0;background:var(--card);border-radius:var(--r);overflow:hidden;text-align:left}
 .t img{display:block;width:100%;height:auto}
-.t.drive img{aspect-ratio:16/9;object-fit:cover}
 .t b{display:block;position:absolute;left:0;right:0;bottom:0;padding:34px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-size:.9rem;font-weight:600;opacity:0;transition:opacity .2s}
 .t:hover b,.t:focus-visible b{opacity:1}
 .nota-in{display:flex;flex-direction:column;gap:10px;padding:20px}
@@ -176,7 +180,7 @@ html.lbo .selector{display:none}
 
 /* ================= 4. CUADERNO: el hero del Visor sobre el papel del Diario ================= */
 /* Lo que solo existe en este diseño, oculto en los demás */
-.muestra,.aprendiendo,.hero-ctl,.tercios,.hero-pola,.sensible,.chips i{display:none}
+.aprendiendo,.hero-ctl,.tercios,.hero-pola,.sensible,.chips i{display:none}
 [data-d="cuaderno"] .hero{max-width:none;position:relative;min-height:calc(100svh - 60px);display:flex;align-items:flex-start;padding-top:100px;padding-bottom:90px;isolation:isolate}
 [data-d="cuaderno"] .hero-media{position:absolute;inset:0;z-index:-1;background:#2b1d19}
 [data-d="cuaderno"] .hero-media::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 55%,rgba(30,12,10,.4))}
@@ -195,10 +199,8 @@ html.lbo .selector{display:none}
 [data-d="cuaderno"] .hero-ctl{display:flex;flex-wrap:wrap;gap:8px;position:absolute;z-index:2;top:36px;left:36px}
 [data-d="cuaderno"] .encuadrar{display:inline-flex;align-items:center;gap:8px;background:rgba(255,248,242,.92);color:#2F2A27;border:0;border-radius:var(--rb);padding:8px 14px;font:600 .88rem var(--b);box-shadow:0 4px 14px rgba(30,12,10,.3)}
 [data-d="cuaderno"] .encuadrar[aria-pressed="true"]{background:var(--acc);color:var(--on)}
-/* Muestras de color: cada proyecto y cada filtro tiene el suyo */
+/* Muestras de color: cada proyecto y cada filtro tiene su color */
 [data-d="cuaderno"] .pro{--acc:var(--muestra)}
-[data-d="cuaderno"] .muestra{display:inline-flex;align-items:center;gap:10px;margin:0 0 10px;font:600 .78rem var(--b);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-[data-d="cuaderno"] .muestra i{display:block;width:40px;height:24px;background:var(--muestra);box-shadow:0 0 0 3px #fff,0 2px 8px rgba(60,40,30,.3)}
 [data-d="cuaderno"] .chips button{--acc:var(--muestra);display:inline-flex;align-items:center;gap:8px}
 [data-d="cuaderno"] .chips i{display:block;width:10px;height:10px;border-radius:50%;background:var(--muestra)}
 [data-d="cuaderno"] .chips button[aria-pressed="true"] i{background:var(--on)}
