@@ -18,7 +18,7 @@ export const sitio = {
   instagram: 'byborrajo',
   whatsapp: '5491154091703',
   /** Sticker "Ahora estoy aprendiendo" del diseño Cuaderno. Vacío = no se muestra. */
-  aprendiendo: 'Profesorado',
+  aprendiendo: 'Profesorado en Comunicación',
   /** Frase de "Sobre mí" en el diseño Cuaderno */
   sensibilidad: 'Veo lo que otros no ven, y por eso conecto con las personas.',
 }
